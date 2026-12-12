@@ -33,8 +33,7 @@ def cmd_build_golden(a):
     (ROOT / "data" / "categories.json").write_text(json.dumps(cats, indent=1))
     text = {d.id: d.text for d in docs}
     with open(ROOT / "data" / "golden.jsonl", "w") as f:
-        for q in data.build_queries(docs, answers, test, cats, per_category=5, seed=7):
-            f.write(json.dumps({**q.__dict__, "answer": [text[q.doc][s:e] for s, e in q.spans], "reviewed": None}) + "\n")
+        f.writelines(json.dumps({**q.__dict__, "answer": [text[q.doc][s:e] for s, e in q.spans], "reviewed": None}) + "\n" for q in data.build_queries(docs, answers, test, cats, per_category=5, seed=7))
     print(f"{len(cats)} categories, golden set written")
 
 
@@ -101,6 +100,7 @@ def cmd_review(a):
 def cmd_generate(a):
     """Answer golden questions from the default configuration's top passages and score the answers."""
     import os
+
     from . import generate
     from .search import Reranker, search
     if not (os.environ.get("GROUNDTRUTH_LLM_URL") and os.environ.get("GROUNDTRUTH_LLM_MODEL")):

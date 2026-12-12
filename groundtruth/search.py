@@ -72,4 +72,4 @@ def train_reranker(index, queries):
     x, y = np.vstack(xs), np.array(ys)
     model = LogisticRegression(class_weight="balanced", max_iter=2000).fit(x, y)
     return {"weights": [round(float(w), 6) for w in model.coef_[0]], "bias": round(float(model.intercept_[0]), 6),
-            "features": FEATURES, "trained_on": {"queries": len(queries), "candidates": int(len(y)), "relevant": int(y.sum())}}
+            "features": FEATURES, "trained_on": {"queries": len(queries), "candidates": len(y), "relevant": int(y.sum())}}

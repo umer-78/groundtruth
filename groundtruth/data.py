@@ -75,7 +75,7 @@ def load_contracts():
 
 
 # ------------------------------------------------------------------ queries
-ENTITY = re.compile(r"\b(inc|incorporated|ltd|limited|llc|l\.l\.c|corp|corporation|co|company|plc|lp|l\.p|gmbh|ag|sa|s\.a|nv|bv|holdings|group|trust)\b\.?", re.I)
+ENTITY = re.compile(r"\b(inc|incorporated|ltd|limited|llc|l\.l\.c|corp|corporation|co|company|plc|lp|l\.p|gmbh|ag|sa|s\.a|nv|bv|holdings|group|trust)\b\.?", re.IGNORECASE)
 
 
 SMALL = {"of", "and", "&", "de", "la", "du", "von", "van", "der"}

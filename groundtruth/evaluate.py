@@ -12,19 +12,19 @@ RESULTS = ROOT / "results"
 
 # The three comparisons the gate asks for: chunk size, dense against hybrid, reranker off and on.
 CONFIGS = {
-    "bm25-256": dict(size=256, method="bm25"),
-    "dense-256": dict(size=256, method="dense"),
-    "hybrid-256": dict(size=256, method="hybrid"),
-    "hybrid-128": dict(size=128, method="hybrid"),
-    "hybrid-512": dict(size=512, method="hybrid"),
-    "bm25-512": dict(size=512, method="bm25"),
-    "dense-512": dict(size=512, method="dense"),
-    "hybrid-128-rerank": dict(size=128, method="hybrid", rerank=True),
-    "hybrid-256-rerank": dict(size=256, method="hybrid", rerank=True),
-    "hybrid-512-rerank": dict(size=512, method="hybrid", rerank=True),
-    "hybrid-128-rerank-expand": dict(size=128, method="hybrid", rerank=True, expand=True),
-    "hybrid-256-rerank-expand": dict(size=256, method="hybrid", rerank=True, expand=True),
-    "hybrid-512-rerank-expand": dict(size=512, method="hybrid", rerank=True, expand=True),
+    "bm25-256": {"size": 256, "method": "bm25"},
+    "dense-256": {"size": 256, "method": "dense"},
+    "hybrid-256": {"size": 256, "method": "hybrid"},
+    "hybrid-128": {"size": 128, "method": "hybrid"},
+    "hybrid-512": {"size": 512, "method": "hybrid"},
+    "bm25-512": {"size": 512, "method": "bm25"},
+    "dense-512": {"size": 512, "method": "dense"},
+    "hybrid-128-rerank": {"size": 128, "method": "hybrid", "rerank": True},
+    "hybrid-256-rerank": {"size": 256, "method": "hybrid", "rerank": True},
+    "hybrid-512-rerank": {"size": 512, "method": "hybrid", "rerank": True},
+    "hybrid-128-rerank-expand": {"size": 128, "method": "hybrid", "rerank": True, "expand": True},
+    "hybrid-256-rerank-expand": {"size": 256, "method": "hybrid", "rerank": True, "expand": True},
+    "hybrid-512-rerank-expand": {"size": 512, "method": "hybrid", "rerank": True, "expand": True},
 }
 DEFAULT = "hybrid-256-rerank-expand"
 OVERLAP = 0.125          # of the chunk size
